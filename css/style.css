@@ -977,3 +977,156 @@ footer {
   .form-row { grid-template-columns: 1fr; }
   .hero-content { padding: 90px 20px 110px; }
 }
+
+/* ===== Hero Image Layout (Nike/Adidas style) ===== */
+.hero {
+  position: relative;
+  padding: 0;
+  background: var(--black);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 90vh;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1920&q=80") center/cover no-repeat;
+  opacity: 0.5;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 120px 24px;
+  max-width: 600px;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 20px -4px rgba(239,68,68,0.4);
+}
+.hero h1 {
+  font-size: 72px;
+  line-height: 1.05;
+  font-weight: 900;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero p {
+  font-size: 17px;
+  color: var(--gray);
+  max-width: 520px;
+  margin: 0 auto 40px 0;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-image {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow: hidden;
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+.hero:hover .hero-image img { transform: scale(1.05); }
+
+/* Featured Section */
+.featured-section .products-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Banner Sections */
+.banner-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+}
+.banner-left {
+  padding: 80px 60px;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.banner-left .badge {
+  color: var(--white);
+  border-color: rgba(255,255,255,0.2);
+  background: transparent;
+  margin-bottom: 16px;
+}
+.banner-left h2 {
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 12px 0 16px;
+  line-height: 1.1;
+}
+.banner-left p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.banner-left .btn {
+  background: var(--white);
+  color: var(--black);
+}
+.banner-left .btn:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+.banner-right {
+  height: 500px;
+  overflow: hidden;
+}
+.banner-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+.banner-section:hover .banner-right img { transform: scale(1.05); }
+.banner-reverse { grid-template-columns: 1fr 1fr; }
+.banner-reverse .banner-left { order: 2; padding: 80px 60px; }
+.banner-reverse .banner-right { order: 1; }
+
+/* Remove old category grid from index (no longer used) */
+.categories-grid { display:none; }

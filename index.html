@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LA CASA | Modern Alışveriş</title>
-  <meta name="description" content="Güzel ve modern e-ticaret sitesi. Kaliteli ürünleri keşfet, güvenle alışveriş yap.">
+  <title>LA CASA | Premium Sport</title>
+  <meta name="description" content="LA CASA — Sporcu ruhuyla tasarlanmış premium spor giyim ve ayakkabı koleksiyonu.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,17 +12,16 @@
 <header>
   <div class="container header-inner">
     <a href="index.html" class="logo">
-      <div class="mark">B</div>
+      <div class="mark">LC</div>
       <span>LA CASA</span>
     </a>
     <nav class="nav-links">
       <a href="index.html">Anasayfa</a>
-      <a href="products.html">Ürünler</a>
+      <a href="products.html">Koleksiyon</a>
       <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#iletisim">İletişim</a>
     </nav>
     <div class="user-actions">
-      <button class="icon-btn" aria-label="Sepet" title="Sepet">
+      <button class="icon-btn" aria-label="Sepet" title="Sepet" onclick="location.href='cart.html'">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23.48 1H1z"/></svg>
         <span class="cart-count">0</span>
       </button>
@@ -31,58 +30,84 @@
   </div>
 </header>
 
+<!-- Hero: Nike/Adidas tarzı tam ekran -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="container hero-content">
-    <span class="hero-tag">YENİ SEZON KOLEKSİYONU</span>
+    <span class="hero-tag">SS26 KOLEKSİYONU</span>
     <h1>Sınırları Aş.<br><span class="accent">LA CASA</span></h1>
     <p>Sporcu ruhuyla tasarlanmış premium koleksiyon. Güç, stil ve performans.</p>
     <div class="hero-actions">
       <a href="products.html" class="btn btn-primary">Koleksiyonu Keşfet</a>
-      <a href="#kategoriler" class="btn btn-outline">Kategoriler</a>
-    </div>
-    <div class="search-box">
-      <input type="text" placeholder="Aramak istediğinizi yazın..." aria-label="Ürün arama">
-      <button aria-label="Ara">🔍</button>
+      <a href="#featured" class="btn btn-outline">Featured</a>
     </div>
   </div>
-<section id="kategoriler" class="section">
-  <div class="container">
-    <h2 class="section-title">Kategoriler</h2>
-    <p class="section-subtitle">İlginizi çekebilecek sınıflarda gezin.</p>
-    <div class="categories-grid" id="categories-container"></div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80" alt="LA CASA spor ayakkabı">
   </div>
 </section>
 
-<section class="section" style="background: var(--white);">
+<!-- Featured Product Spotlight -->
+<section id="featured" class="section featured-section">
   <div class="container">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-      <h2 class="section-title" style="text-align:left; margin:0;">Popüler Ürünler</h2>
-      <a href="products.html" class="btn btn-sm btn-outline">Tümünü Gör</a>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+      <div>
+        <h2 class="section-title" style="text-align:left;">Bu Ayın Seçimi</h2>
+        <p class="section-subtitle" style="text-align:left; margin:0;">Sınırlı stok, premium kalite.</p>
+      </div>
+      <a href="products.html" class="btn btn-sm btn-outline">Tümünü Gör →</a>
     </div>
     <div class="products-grid" id="featured-products"></div>
   </div>
 </section>
 
-<section class="section" id="hakkimizda" style="background: var(--offwhite);">
+<!-- Image Banner -->
+<section class="banner-section">
+  <div class="banner-left">
+    <div class="badge badge-black">ERKEK</div>
+    <h2 style="font-size:48px; font-weight:900; text-transform:uppercase; letter-spacing:3px; margin:12px 0 16px;">Güç ve Hız</h2>
+    <p style="font-size:16px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Yeni sezona özel spor ayakkabı ve giyim koleksiyonu.</p>
+    <a href="products.html?cat=erkek" class="btn btn-primary btn-sm">Shop Erkek →</a>
+  </div>
+  <div class="banner-right">
+    <img src="https://images.unsplash.com/photo-1552346355-95f6820a8944?w=800&q=80" alt="Erkek spor koleksiyonu">
+  </div>
+</section>
+
+<section class="banner-section banner-reverse">
+  <div class="banner-right">
+    <img src="https://images.unsplash.com/photo-1581043210870-a07c7f827628?w=800&q=80" alt="Kadın spor koleksiyonu">
+  </div>
+  <div class="banner-left">
+    <div class="badge badge-black">KADIN</div>
+    <h2 style="font-size:48px; font-weight:900; text-transform:uppercase; letter-spacing:3px; margin:12px 0 16px;">Shine On</h2>
+    <p style="font-size:16px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Kadınlar için özel spor ayakkabı ve giyim.</p>
+    <a href="products.html?cat=kadin" class="btn btn-primary btn-sm">Shop Kadın →</a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="hakkimizda" style="background:var(--offwhite);">
   <div class="container">
-    <h2 class="section-title">Hakkımızda</h2>
-    <p class="section-subtitle">Sadece bir mağazadan çok fazlası, size güven ve kalite sunan bir yer.</p>
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:24px; text-align:center; color:var(--gray-600);">
-      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-light);">
-        <div style="font-size:30px; margin-bottom:12px;">🚚</div>
-        <div style="font-weight:700; color:var(--black); margin-bottom:6px;">Hızlı Kargo</div>
-        <div style="font-size:14px;">Siparişleriniz en kısa zamanda kapınızda.</div>
-      </div>
-      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-light);">
-        <div style="font-size:30px; margin-bottom:12px;">🔒</div>
-        <div style="font-weight:700; color:var(--black); margin-bottom:6px;">Güvenli Ödeme</div>
-        <div style="font-size:14px;">Kartınızla güvende alışveriş yapın.</div>
-      </div>
-      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-light);">
-        <div style="font-size:30px; margin-bottom:12px;">↩️</div>
-        <div style="font-weight:700; color:var(--black); margin-bottom:6px;">Kolay İade</div>
-        <div style="font-size:14px;">14 gün içinde iade hakkınız vardır.</div>
+    <div style="max-width:800px; margin:0 auto; text-align:center;">
+      <h2 class="section-title">LA CASA</h2>
+      <p class="section-subtitle">Sadece bir marka değil, bir yaşam tarzı. Sporcu ruhuyla tasarlanmış, sınırları aşan premium koleksiyonlar.</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:24px; text-align:center; color:var(--gray); margin-top:40px;">
+        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
+          <div style="font-size:32px; margin-bottom:12px;">🚚</div>
+          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Hızlı Kargo</div>
+          <div style="font-size:14px;">Siparişleriniz en kısa zamanda kapınızda.</div>
+        </div>
+        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
+          <div style="font-size:32px; margin-bottom:12px;">🔒</div>
+          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Güvenli Ödeme</div>
+          <div style="font-size:14px;">Kartınızla güvende alışveriş yapın.</div>
+        </div>
+        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
+          <div style="font-size:32px; margin-bottom:12px;">↩️</div>
+          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Kolay İade</div>
+          <div style="font-size:14px;">14 gün içinde iade hakkınız vardır.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -93,10 +118,10 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo">
-          <div class="mark">B</div>
+          <div class="mark">LC</div>
           <span>LA CASA</span>
         </a>
-        <p>Kaliteli ürünleri, uygun fiyatlarla sunan modern bir e-ticaret platformu. Sizin için her zaman en iyisini seçiyoruz.</p>
+        <p style="font-size:14px; line-height:1.7; margin-bottom:24px; color:rgba(255,255,255,0.6);">LA CASA — Sporcu ruhuyla tasarlanmış premium spor giyim ve ayakkabı koleksiyonu.</p>
         <div class="socials">
           <a href="#" aria-label="Instagram">📷</a>
           <a href="#" aria-label="Twitter">🐦</a>
@@ -107,14 +132,14 @@
         <h4>Mağaza</h4>
         <ul>
           <li><a href="index.html">Anasayfa</a></li>
-          <li><a href="products.html">Ürünler</a></li>
+          <li><a href="products.html">Koleksiyon</a></li>
           <li><a href="cart.html">Sepetim</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Müşteri Hizmetleri</h4>
         <ul>
-          <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
           <li><a href="#">SSS</a></li>
           <li><a href="#">İade Politikası</a></li>
         </ul>
@@ -139,22 +164,11 @@
 <script src="js/app.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const cats = document.getElementById("categories-container");
-    if (cats) {
-      cats.innerHTML = categories.map(c => `
-        <div class="category-card" onclick="location.href='products.html?cat=${c.slug}'">
-          <div class="icon">${c.slug === "tum" ? "🛍️" : c.slug === "erkek" ? "👔" : c.slug === "kadin" ? "👗" : c.slug === "aksesuar" ? "💍" : "📱"}</div>
-          <span>${c.name}</span>
-        </div>
-      `).join("");
-    }
     const featured = document.getElementById("featured-products");
     if (featured) {
-      featured.innerHTML = products.slice(0, 8).map(renderProductCard).join("");
+      featured.innerHTML = products.slice(0, 4).map(renderProductCard).join("");
     }
   });
 </script>
 </body>
 </html>
-
-</section>
