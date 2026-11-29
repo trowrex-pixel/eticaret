@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ürün Detayı | Bana Güzel E-ticaret</title>
+  <title>Ürün Detayı | LA CASA</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <div class="container header-inner">
     <a href="index.html" class="logo">
       <div class="mark">B</div>
-      <span>Bana Güzel E-ticaret</span>
+      <span>LA CASA</span>
     </a>
     <nav class="nav-links">
       <a href="index.html">Anasayfa</a>
@@ -40,7 +40,7 @@
 <footer>
   <div class="container">
     <div class="footer-bottom" style="border-top:none; padding-top:0; justify-content:center;">
-      <span>© 2026 Bana Güzel E-ticaret. Tüm hakları saklıdır.</span>
+      <span>© 2026 LA CASA. Tüm hakları saklıdır.</span>
     </div>
   </div>
 </footer>
@@ -54,7 +54,7 @@
     const p = products.find(x => x.id === id);
     const container = document.getElementById("detail-container");
     if (!p || !container) {
-      if (container) container.innerHTML = `<div class="text-center" style="padding:60px 20px;"><h2 style="color:var(--dark); margin-bottom:8px;">Ürün bulunamadı.</h2><a href="products.html" class="btn btn-primary">Ürünlere Dön</a></div>`;
+      if (container) container.innerHTML = `<div class="text-center" style="padding:60px 20px;"><h2 style="color:var(--black); margin-bottom:8px;">Ürün bulunamadı.</h2><a href="products.html" class="btn btn-primary">Ürünlere Dön</a></div>`;
       return;
     }
     const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : null;

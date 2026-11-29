@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ödeme | Bana Güzel E-ticaret</title>
+  <title>Ödeme | LA CASA</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <div class="container header-inner">
     <a href="index.html" class="logo">
       <div class="mark">B</div>
-      <span>Bana Güzel E-ticaret</span>
+      <span>LA CASA</span>
     </a>
     <nav class="nav-links">
       <a href="index.html">Anasayfa</a>
@@ -33,8 +33,8 @@
   <div class="container">
     <div class="checkout-grid">
       <div class="checkout-form">
-        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px; color:var(--dark);">Sipariş Bilgileriniz</h2>
-        <p style="color:var(--gray-500); margin-bottom:24px; font-size:14px;">Siparişinizi tamamlamak için lütfen bilgilerinizi eksiksiz girin.</p>
+        <h2 style="font-size:24px; font-weight:800; margin-bottom:8px; color:var(--black);">Sipariş Bilgileriniz</h2>
+        <p style="color:var(--gray); margin-bottom:24px; font-size:14px;">Siparişinizi tamamlamak için lütfen bilgilerinizi eksiksiz girin.</p>
         <form id="checkout-form">
           <div class="form-row">
             <div class="form-group">
@@ -59,15 +59,15 @@
             <input type="text" name="city" placeholder="İstanbul" required>
           </div>
           <div class="checkout-footer">
-            <div class="summary-row"><span style="color:var(--gray-500);">Toplam Tutar</span><strong id="checkout-total">0,00 ₺</strong></div>
+            <div class="summary-row"><span style="color:var(--gray);">Toplam Tutar</span><strong id="checkout-total">0,00 ₺</strong></div>
             <button type="submit" class="btn btn-primary btn-checkout">Siparişi Tamamla</button>
           </div>
         </form>
       </div>
       <div class="order-summary">
-        <div style="font-weight:700; color:var(--dark); margin-bottom:16px; font-size:17px;">Sipariş Özeti</div>
+        <div style="font-weight:700; color:var(--black); margin-bottom:16px; font-size:17px;">Sipariş Özeti</div>
         <div id="checkout-items"></div>
-        <div style="border-top:1px solid var(--gray-200); margin-top:16px; padding-top:16px;">
+        <div style="border-top:1px solid var(--gray-light); margin-top:16px; padding-top:16px;">
           <div class="summary-row total"><span>Toplam</span><strong id="checkout-sum-total">0,00 ₺</strong></div>
           <div class="summary-note">Ödeme simülasyonudur. Gerçek bir ödeme işlemi gerçekleştirilmez.</div>
         </div>
@@ -79,7 +79,7 @@
 <footer>
   <div class="container">
     <div class="footer-bottom" style="border-top:none; padding-top:0; justify-content:center;">
-      <span>© 2026 Bana Güzel E-ticaret. Tüm hakları saklıdır.</span>
+      <span>© 2026 LA CASA. Tüm hakları saklıdır.</span>
     </div>
   </div>
 </footer>
@@ -94,10 +94,10 @@
     const sumTotalEl = document.getElementById("checkout-sum-total");
 
     if (!items || items.length === 0) {
-      itemsEl.innerHTML = `<div class="text-muted" style="padding:20px;">Sepetiniz boş. <a href="cart.html" style="color:var(--primary); text-decoration:underline;">Sepete dön</a></div>`;
+      itemsEl.innerHTML = `<div class="text-muted" style="padding:20px;">Sepetiniz boş. <a href="cart.html" style="color:var(--black); text-decoration:underline;">Sepete dön</a></div>`;
     } else {
       itemsEl.innerHTML = items.map(item => `
-        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--gray-100); font-size:14px;">
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--offwhite); font-size:14px;">
           <span>${item.name} × ${item.qty}</span>
           <strong>${formatPrice(item.price * item.qty)}</strong>
         </div>
