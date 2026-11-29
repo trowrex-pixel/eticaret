@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünler | Bana Güzel E-ticaret</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="mark">B</div>
+      <span>Bana Güzel E-ticaret</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="products.html" style="color:var(--primary);">Ürünler</a>
+      <a href="cart.html">Sepetim</a>
+    </nav>
+    <div class="user-actions">
+      <button class="icon-btn" aria-label="Sepet" title="Sepet" onclick="location.href='cart.html'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23.48 1H1z"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="mobile-menu-btn" aria-label="Menü"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:24px;">
+      <div>
+        <h2 class="section-title" style="text-align:left; margin:0 0 6px 0;">Tüm Ürünler</h2>
+        <p class="section-subtitle" style="text-align:left; margin:0;">Filtreleyerek aradığınızı bulun.</p>
+      </div>
+      <div class="search-box" style="max-width:340px; margin:0;">
+        <input type="text" id="product-search" placeholder="Ürün ara..." aria-label="Ürün arama">
+        <button aria-label="Ara">🔍</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;" id="category-filters"></div>
+    <div class="products-grid" id="product-list"></div>
+    <p id="product-count" class="text-muted text-center" style="margin-top:16px;"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0; justify-content:center;">
+      <span>© 2026 Bana Güzel E-ticaret. Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const filters = document.getElementById("category-filters");
+    const list = document.getElementById("product-list");
+    const count = document.getElementById("product-count");
+    const search = document.getElementById("product-search");
+
+    const urlParams = new URLSearchParams(location.search);
+    let activeCat = urlParams.get("cat") || "tum";
+
+    if (filters) {
+      filters.innerHTML = categories.map(c => {
+        const sel = c.slug === activeCat;
+        return `<button class="btn btn-sm ${sel ? "btn-primary" : "btn-outline"}" onclick="filterCat('${c.slug}')">${c.name}</button>`;
+      }).join("");
+    }
+
+    window.filterCat = (slug) => {
+      activeCat = slug;
+      urlParams.set("cat", slug);
+      history.replaceState(null, "", "?" + urlParams.toString());
+      render();
+      document.querySelectorAll("#category-filters button").forEach(b => {
+        b.className = "btn btn-sm " + (b.textContent.trim() === categories.find(c => c.slug === slug).name ? "btn-primary" : "btn-outline");
+      });
+    };
+
+    function render() {
+      let filtered = products;
+      if (activeCat !== "tum") filtered = filtered.filter(p => p.category === activeCat);
+      const q = (search.value || "").toLowerCase().trim();
+      if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || (p.tags || []).some(t => t.toLowerCase().includes(q)));
+      if (list) list.innerHTML = filtered.map(renderProductCard).join("");
+      if (count) count.textContent = `${filtered.length} ürün bulundu.`;
+    }
+
+    if (search) {
+      search.addEventListener("input", render);
+    }
+    render();
+  });
+</script>
+</body>
+</html>

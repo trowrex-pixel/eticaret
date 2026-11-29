@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bana Güzel E-ticaret | Modern Alışveriş</title>
+  <meta name="description" content="Güzel ve modern e-ticaret sitesi. Kaliteli ürünleri keşfet, güvenle alışveriş yap.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="mark">B</div>
+      <span>Bana Güzel E-ticaret</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="products.html">Ürünler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="user-actions">
+      <button class="icon-btn" aria-label="Sepet" title="Sepet">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23.48 1H1z"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="mobile-menu-btn" aria-label="Menü"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="hero-tag">✨ Yeni Sezon Koleksiyonu</span>
+    <h1>Güzel bir yaşam,<br><span class="gradient">güzel bir alışveriş.</span></h1>
+    <p>Kaliteli ürünleri, uygun fiyatlarla keşfedin. Sizin için seçtiklerimizle tamanho size goturuyoruz.</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn btn-primary">Ürünlere Göz At</a>
+      <a href="#kategoriler" class="btn btn-outline">Kategoriler</a>
+    </div>
+    <div class="search-box">
+      <input type="text" placeholder="Aramak istediğinizi yazın..." aria-label="Ürün arama">
+      <button aria-label="Ara">🔍</button>
+    </div>
+  </div>
+<section id="kategoriler" class="section">
+  <div class="container">
+    <h2 class="section-title">Kategoriler</h2>
+    <p class="section-subtitle">İlginizi çekebilecek sınıflarda gezin.</p>
+    <div class="categories-grid" id="categories-container"></div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--white);">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h2 class="section-title" style="text-align:left; margin:0;">Popüler Ürünler</h2>
+      <a href="products.html" class="btn btn-sm btn-outline">Tümünü Gör</a>
+    </div>
+    <div class="products-grid" id="featured-products"></div>
+  </div>
+</section>
+
+<section class="section" id="hakkimizda" style="background: var(--gray-50);">
+  <div class="container">
+    <h2 class="section-title">Hakkımızda</h2>
+    <p class="section-subtitle">Sadece bir mağazadan çok fazlası, size güven ve kalite sunan bir yer.</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:24px; text-align:center; color:var(--gray-600);">
+      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-200);">
+        <div style="font-size:30px; margin-bottom:12px;">🚚</div>
+        <div style="font-weight:700; color:var(--dark); margin-bottom:6px;">Hızlı Kargo</div>
+        <div style="font-size:14px;">Siparişleriniz en kısa zamanda kapınızda.</div>
+      </div>
+      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-200);">
+        <div style="font-size:30px; margin-bottom:12px;">🔒</div>
+        <div style="font-weight:700; color:var(--dark); margin-bottom:6px;">Güvenli Ödeme</div>
+        <div style="font-size:14px;">Kartınızla güvende alışveriş yapın.</div>
+      </div>
+      <div style="padding:20px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--gray-200);">
+        <div style="font-size:30px; margin-bottom:12px;">↩️</div>
+        <div style="font-weight:700; color:var(--dark); margin-bottom:6px;">Kolay İade</div>
+        <div style="font-size:14px;">14 gün içinde iade hakkınız vardır.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="mark">B</div>
+          <span>Bana Güzel E-ticaret</span>
+        </a>
+        <p>Kaliteli ürünleri, uygun fiyatlarla sunan modern bir e-ticaret platformu. Sizin için her zaman en iyisini seçiyoruz.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Facebook">📘</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Mağaza</h4>
+        <ul>
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="products.html">Ürünler</a></li>
+          <li><a href="cart.html">Sepetim</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Müşteri Hizmetleri</h4>
+        <ul>
+          <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="#">SSS</a></li>
+          <li><a href="#">İade Politikası</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bize Ulaşın</h4>
+        <ul>
+          <li>İstanbul, Türkiye</li>
+          <li>destek@banaguzeleticaret.com</li>
+          <li>+90 212 555 00 00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bana Güzel E-ticaret. Tüm hakları saklıdır.</span>
+      <span>Güvenli Alışveriş</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cats = document.getElementById("categories-container");
+    if (cats) {
+      cats.innerHTML = categories.map(c => `
+        <div class="category-card" onclick="location.href='products.html?cat=${c.slug}'">
+          <div class="icon">${c.slug === "tum" ? "🛍️" : c.slug === "erkek" ? "👔" : c.slug === "kadin" ? "👗" : c.slug === "aksesuar" ? "💍" : "📱"}</div>
+          <span>${c.name}</span>
+        </div>
+      `).join("");
+    }
+    const featured = document.getElementById("featured-products");
+    if (featured) {
+      featured.innerHTML = products.slice(0, 8).map(renderProductCard).join("");
+    }
+  });
+</script>
+</body>
+</html>
+
+</section>
