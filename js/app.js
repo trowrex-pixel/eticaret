@@ -1,158 +1,158 @@
 // ============================================================
-// ETİCARET UYGULAMA MANTIĞI
+// LA CASA GAMING — UYGULAMA MANTIĞI
 // ============================================================
 
-const STORAGE_KEY = "bana_guzel_eticaret_cart";
+const STORAGE_KEY = "lacasa_gaming_teams";
+const TOURNAMENT_STORAGE = "lacasa_gaming_tournaments";
 
-// Sepet durumu (localStorage'dan yüklenir)
-let cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-
-// Sepeti kaydet
-function saveCart() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-  updateCartCount();
-  dispatchCartEvent();
-}
-
-// Sepet event'i (diğer sayfalar için)
-function dispatchCartEvent() {
-  window.dispatchEvent(new CustomEvent("cartChanged", { detail: { cart } }));
-}
-
-// Sepete ürün ekle
-function addToCart(productId, qty = 1) {
-  const product = window.products.find(p => p.id === productId);
-  if (!product) return;
-  if (!product.inStock) {
-    showToast("Ürün stokta yok.", "error");
-    return;
+// Turnuva verileri (mock)
+const tournaments = [
+  {
+    id: 1,
+    game: "valorant",
+    name: "Valorant Spring Cup 2026",
+    prize: "₺5.000",
+    date: "15 Aralık 2026",
+    players: "64 / 128",
+    type: "Online",
+    image: "https://images.unsplash.com/photo-1542751371-adc38446a086?w=600&q=80",
+    description: "5v5 taktiksel FPS turnuvası. En iyi ekibin belasını expectations et."
+  },
+  {
+    id: 2,
+    game: "lol",
+    name: "League of Legends Winter Clash",
+    prize: "₺3.500",
+    date: "22 Aralık 2026",
+    players: "32 / 64",
+    type: "Online",
+    image: "https://images.unsplash.com/photo-1591445131162-95e17759a403?w=600&q=80",
+    description: "5v5 MOBA turnuvası. Summoner's Rift'te egemenlik kur."
+  },
+  {
+    id: 3,
+    game: "fifa",
+    name: "FC 26 1v1 Championship",
+    prize: "₺2.000",
+    date: "5 Ocak 2027",
+    players: "16 / 32",
+    type: "Online",
+    image: "https://images.unsplash.com/photo-1527934370409-c1c2d71a7a03?w=600&q=80",
+    description: "Tek karşı tek futbol mücadelesi. Şampiyon ol."
+  },
+  {
+    id: 4,
+    game: "pubg",
+    name: "PUBG Mobile Battle Royale",
+    prize: "₺4.000",
+    date: "12 Ocak 2027",
+    players: "48 / 100",
+    type: "Online",
+    image: "https://images.unsplash.com/photo-1617167287264-7e91950e6373?w=600&q=80",
+    description: "Son hayatta kalan kazan. Büyük harita, büyük mücadele."
+  },
+  {
+    id: 5,
+    game: "cs2",
+    name: "Counter-Strike 2 Major Qualifier",
+    prize: "₺6.000",
+    date: "20 Ocak 2027",
+    players: "16 / 16",
+    type: "LAN",
+    image: "https://images.unsplash.com/photo-1535740121888-05a0a3321173?w=600&q=80",
+    description: "5v5 CS2 büyük turnuvası. Profesyonel organizzasyon."
+  },
+  {
+    id: 6,
+    game: "rocket",
+    name: "Rocket League 3v3 Cup",
+    prize: "₺2.500",
+    date: "28 Ocak 2027",
+    players: "24 / 48",
+    type: "Online",
+    image: "https://images.unsplash.com/photo-1579793632840-4c8c9b8004d7?w=600&q=80",
+    description: "Araçlarla futbol! 3v3 hızlı ve eğlenceli turnuva."
   }
-  const existing = cart.find(item => item.id === productId);
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    cart.push({ id: productId, qty });
+];
+
+// Oyun isimleri
+const gameNames = {
+  valorant: "Valorant",
+  lol: "League of Legends",
+  fifa: "FIFA / FC 26",
+  pubg: "PUBG Mobile",
+  cs2: "Counter-Strike 2",
+  rocket: "Rocket League"
+};
+
+// Takım verileri (localStorage'dan yüklenir)
+let teams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+  { id: 1, name: "LA CASA Esports", game: "valorant", players: 5, rank: 1, score: 2450, wins: 12 },
+  { id: 2, name: "Neon Strikers", game: "lol", players: 5, rank: 2, score: 2310, wins: 10 },
+  { id: 3, name: "Iron Claw", game: "cs2", players: 5, rank: 3, score: 2180, wins: 8 }
+];
+
+// Sıralama (leaderboard)
+const leaderboard = [
+  { rank: 1, team: "LA CASA Esports", game: "Valorant", score: 2450, wins: 12, losses: 2 },
+  { rank: 2, team: "Neon Strikers", game: "League of Legends", score: 2310, wins: 10, losses: 4 },
+  { rank: 3, team: "Iron Claw", game: "Counter-Strike 2", score: 2180, wins: 8, losses: 6 },
+  { rank: 4, team: "Pixel Hunters", game: "PUBG Mobile", score: 1980, wins: 7, losses: 5 },
+  { rank: 5, team: "Turbo Wheels", game: "Rocket League", score: 1850, wins: 6, losses: 7 }
+];
+
+// Takım kayıt et
+function createTeam(formData) {
+  const team = {
+    id: Date.now(),
+    name: formData.name,
+    game: formData.game,
+    captain: formData.captain,
+    email: formData.email,
+    players: Number(formData.players) || 5,
+    createdAt: new Date().toISOString(),
+    score: 0,
+    wins: 0
+  };
+  teams.push(team);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(teams));
+  return team;
+}
+
+// Tüm takımları getir
+function getTeams() {
+  return teams;
+}
+
+// Turnuva filtrele
+function getTournaments(filter) {
+  if (!filter || filter === "all") return tournaments;
+  return tournaments.filter(t => t.game === filter);
+}
+
+// Turnuva bul
+function getTournamentById(id) {
+  return tournaments.find(t => t.id === id);
+}
+
+// Katılım kaydı (demo)
+function joinTournament(tournamentId, playerName) {
+  const key = `joined_${tournamentId}`;
+  let joined = JSON.parse(localStorage.getItem(key)) || [];
+  if (!joined.includes(playerName)) {
+    joined.push(playerName);
+    localStorage.setItem(key, JSON.stringify(joined));
   }
-  saveCart();
-  showToast(`${product.name} sepete eklendi.`, "success");
+  return joined;
 }
 
-// Sepetten kaldır
-function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
-  saveCart();
-}
-
-// Miktar güncelle
-function updateQty(productId, qty) {
-  if (qty < 1) { removeFromCart(productId); return; }
-  const item = cart.find(i => i.id === productId);
-  if (item) item.qty = qty;
-  saveCart();
-}
-
-// Sepet öğesini ürün nesnesiyle birlikte getir
-function getCartItems() {
-  return cart.map(item => {
-    const p = window.products.find(p => p.id === item.id);
-    return p ? { ...p, qty: item.qty } : null;
-  }).filter(Boolean);
-}
-
-// Sepet toplamı
-function getCartTotal() {
-  return getCartItems().reduce((sum, item) => sum + item.price * item.qty, 0);
-}
-
-// Sepet toplam ürün adedi
-function getCartCount() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
-}
-
-// Sepet adet göstergesini güncelle
-function updateCartCount() {
-  const count = getCartCount();
-  document.querySelectorAll(".cart-count").forEach(el => {
-    el.textContent = count;
-    el.style.display = count > 0 ? "flex" : "none";
-  });
-}
-
-// Bildirim (toast)
-function showToast(message, type = "success") {
-  let toast = document.querySelector(".toast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.className = "toast";
-    document.body.appendChild(toast);
-  }
-  toast.className = "toast " + (type === "error" ? "error" : "success");
-  toast.innerHTML = `<span>${message}</span>`;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2500);
-}
-
-// Ürün kartı HTML'i
-function renderProductCard(p) {
-  const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : null;
-  const stars = "★★★★☆".slice(5 - Math.round(p.rating));
-  return `
-    <article class="product-card">
-      <div class="product-image-wrap">
-        ${discount ? `<span class="product-badge badge-danger">-${discount}%</span>` : ""}
-        <img src="${p.image}" alt="${p.name}" loading="lazy">
-        <div class="product-actions">
-          <button class="btn-quick" title="Hızlı bakış"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="6" x2="12" y2="12"></line><line x1="12" y1="12" x2="12.01" y2="12"></line></svg></button>
-          <button class="btn-add" onclick="appAddToCart(${p.id})">Sepete Ekle</button>
-        </div>
-      </div>
-      <div class="product-info">
-        <div class="product-tags">${(p.tags || []).slice(0,2).map(t => `<span class="product-tag">${t}</span>`).join("")}</div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-rating">
-          <span class="stars">${stars}</span>
-          <span class="rating-text">${p.rating} (${p.reviews})</span>
-        </div>
-        <div class="product-price">
-          <span class="current-price">${formatPrice(p.price)}</span>
-          ${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ""}
-          ${discount ? `<span class="discount-pill">%${discount} indirim</span>` : ""}
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-// Global wrapper'lar (HTML onclick için)
-window.appAddToCart = (id) => addToCart(id);
-window.appRemoveFromCart = (id) => removeFromCart(id);
-
-// Ürün listesini render et (ana sayfa ürünler + products sayfası)
-function renderProducts(containerId, list, emptyMsg = "Ürün bulunamadı.") {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  if (!list || list.length === 0) {
-    container.innerHTML = `<div class="text-center" style="padding:40px; color:var(--gray-500);">${emptyMsg}</div>`;
-    return;
-  }
-  container.innerHTML = list.map(renderProductCard).join("");
-}
-
-// Sayfa ortak başlatma (sepet sayacı + mobil menü)
-function initCommon() {
-  updateCartCount();
-  const btn = document.querySelector(".mobile-menu-btn");
-  const nav = document.querySelector(".mobile-nav");
-  const close = document.querySelector(".mobile-nav .close-btn");
-  if (btn && nav) {
-    btn.addEventListener("click", () => nav.classList.add("open"));
-    if (close) close.addEventListener("click", () => nav.classList.remove("open"));
-    nav.addEventListener("click", (e) => { if (e.target === nav) nav.classList.remove("open"); });
-  }
-}
-
-// Sayfa yüklendiğinde ortak başlatmayı çalıştır
-window.renderProductCard = renderProductCard;
-document.addEventListener("DOMContentLoaded", initCommon);
-
-window.appUpdateQty = (id, qty) => updateQty(id, qty);
+// Global erişim
+window.tournaments = tournaments;
+window.gameNames = gameNames;
+window.teams = teams;
+window.leaderboard = leaderboard;
+window.createTeam = createTeam;
+window.getTeams = getTeams;
+window.getTournaments = getTournaments;
+window.getTournamentById = getTournamentById;
+window.joinTournament = joinTournament;

@@ -3,171 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LA CASA | Premium Sport</title>
-  <meta name="description" content="LA CASA — Sporcu ruhuyla tasarlanmış premium spor giyim ve ayakkabı koleksiyonu.">
+  <title>LA CASA Gaming | E-spor Turnuvaları</title>
+  <meta name="description" content="LA CASA Gaming — En büyük e-spor turnuvalarında yer al, takımını kur ve kazan.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
-  <div class="container header-inner">
+<nav class="navbar">
+  <div class="container nav-inner">
     <a href="index.html" class="logo">
       <div class="mark">LC</div>
-      <span>LA CASA</span>
+      <span>LA CASA<span class="dot">G</span></span>
     </a>
-    <nav class="nav-links">
+    <div class="nav-links">
       <a href="index.html">Anasayfa</a>
-      <a href="products.html">Koleksiyon</a>
-      <a href="#hakkimizda">Hakkımızda</a>
-    </nav>
-    <div class="user-actions">
-      <button class="icon-btn" aria-label="Sepet" title="Sepet" onclick="location.href='cart.html'">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23.48 1H1z"/></svg>
-        <span class="cart-count">0</span>
-      </button>
-      <button class="mobile-menu-btn" aria-label="Menü"><span></span><span></span><span></span></button>
+      <a href="tournaments.html">Turnuvalar</a>
+      <a href="teams.html">Takımlar</a>
+      <a href="leaderboard.html">Sıralama</a>
+      <a href="about.html">Hakkımızda</a>
+    </div>
+    <div class="nav-actions">
+      <a href="tournaments.html" class="btn btn-outline btn-sm">Giriş Yap</a>
+      <a href="tournaments.html" class="btn btn-primary btn-sm">Turnuva Oluştur</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="badge badge-outline">YENİ SEZON</span>
+    <h1>E-spor Turnuvalarında<br><span class="gradient">Yer Al, Kazan.</span></h1>
+    <p>En büyük oyun turnuvalarında takımını kur, karşılaşmalarına katıl ve ödülleri kazan.</p>
+    <div class="hero-actions">
+      <a href="tournaments.html" class="btn btn-primary">Turnuvalara Göz At</a>
+      <a href="teams.html" class="btn btn-outline">Takım Oluştur</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">500+</span><span class="stat-label">Aktif Turnuva</span></div>
+      <div class="stat"><span class="stat-value">12K+</span><span class="stat-label">Oyuncu</span></div>
+      <div class="stat"><span class="stat-value">₺250K</span><span class="stat-label">Toplam Ödül</span></div>
     </div>
   </div>
 </header>
 
-<!-- Hero: Nike/Adidas tarzı tam ekran -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="container hero-content">
-    <span class="hero-tag">SS26 KOLEKSİYONU</span>
-    <h1>Sınırları Aş.<br><span class="accent">LA CASA</span></h1>
-    <p>Sporcu ruhuyla tasarlanmış premium koleksiyon. Güç, stil ve performans.</p>
-    <div class="hero-actions">
-      <a href="products.html" class="btn btn-primary">Koleksiyonu Keşfet</a>
-      <a href="#featured" class="btn btn-outline">Featured</a>
+<section class="section categories">
+  <div class="container">
+    <h2 class="section-title">Oyun Kategorileri</h2>
+    <div class="category-grid">
+      <a href="tournaments.html?game=valorant" class="category-card">
+        <div class="cat-icon">🔫</div>
+        <h3>Valorant</h3>
+        <p>5v5 Taktiksel FPS</p>
+      </a>
+      <a href="tournaments.html?game=lol" class="category-card">
+        <div class="cat-icon">🌀</div>
+        <h3>League of Legends</h3>
+        <p>5v5 MOBA</p>
+      </a>
+      <a href="tournaments.html?game=fifa" class="category-card">
+        <div class="cat-icon">⚽</div>
+        <h3>FIFA / FC 26</h3>
+        <p>1v1 Futbol</p>
+      </a>
+      <a href="tournaments.html?game=pubg" class="category-card">
+        <div class="cat-icon">🪂</div>
+        <h3>PUBG Mobile</h3>
+        <p>Battle Royale</p>
+      </a>
+      <a href="tournaments.html?game=cs2" class="category-card">
+        <div class="cat-icon">💣</div>
+        <h3>Counter-Strike 2</h3>
+        <p>5v5 FPS</p>
+      </a>
+      <a href="tournaments.html?game=rocket" class="category-card">
+        <div class="cat-icon">🚗</div>
+        <h3>Rocket League</h3>
+        <p>3v3 Araç Futbolu</p>
+      </a>
     </div>
-  </div>
-  <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&q=80" alt="LA CASA spor ayakkabı">
   </div>
 </section>
 
-<!-- Featured Product Spotlight -->
-<section id="featured" class="section featured-section">
+<section class="section featured">
   <div class="container">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
-      <div>
-        <h2 class="section-title" style="text-align:left;">Bu Ayın Seçimi</h2>
-        <p class="section-subtitle" style="text-align:left; margin:0;">Sınırlı stok, premium kalite.</p>
+    <div class="section-header">
+      <h2 class="section-title">Öne Çıkan Turnuvalar</h2>
+      <a href="tournaments.html" class="btn btn-outline btn-sm">Tümünü Gör →</a>
+    </div>
+    <div class="tournament-grid" id="tournament-list"></div>
+  </div>
+</section>
+
+<section class="section how-it-works" style="background:#0a0a0a;">
+  <div class="container">
+    <h2 class="section-title">Nasıl Çalışır?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Takımını Kur</h3>
+        <p>Arkadaşlarını topla veya tek başına katıl.</p>
       </div>
-      <a href="products.html" class="btn btn-sm btn-outline">Tümünü Gör →</a>
-    </div>
-    <div class="products-grid" id="featured-products"></div>
-  </div>
-</section>
-
-<!-- Image Banner -->
-<section class="banner-section">
-  <div class="banner-left">
-    <div class="badge badge-black">ERKEK</div>
-    <h2 style="font-size:48px; font-weight:900; text-transform:uppercase; letter-spacing:3px; margin:12px 0 16px;">Güç ve Hız</h2>
-    <p style="font-size:16px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Yeni sezona özel spor ayakkabı ve giyim koleksiyonu.</p>
-    <a href="products.html?cat=erkek" class="btn btn-primary btn-sm">Shop Erkek →</a>
-  </div>
-  <div class="banner-right">
-    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80" alt="Erkek spor koleksiyonu">
-  </div>
-</section>
-
-<section class="banner-section banner-reverse">
-  <div class="banner-right">
-    <img src="https://images.unsplash.com/photo-1595777457583-95e059d551b8?w=1200&q=80" alt="Kadın spor koleksiyonu">
-  </div>
-  <div class="banner-left">
-    <div class="badge badge-black">KADIN</div>
-    <h2 style="font-size:48px; font-weight:900; text-transform:uppercase; letter-spacing:3px; margin:12px 0 16px;">Shine On</h2>
-    <p style="font-size:16px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Kadınlar için özel spor ayakkabı ve giyim.</p>
-    <a href="products.html?cat=kadin" class="btn btn-primary btn-sm">Shop Kadın →</a>
-  </div>
-</section>
-
-<!-- About -->
-<section class="section" id="hakkimizda" style="background:var(--offwhite);">
-  <div class="container">
-    <div style="max-width:800px; margin:0 auto; text-align:center;">
-      <h2 class="section-title">LA CASA</h2>
-      <p class="section-subtitle">Sadece bir marka değil, bir yaşam tarzı. Sporcu ruhuyla tasarlanmış, sınırları aşan premium koleksiyonlar.</p>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:24px; text-align:center; color:var(--gray); margin-top:40px;">
-        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
-          <div style="font-size:32px; margin-bottom:12px;">🚚</div>
-          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Hızlı Kargo</div>
-          <div style="font-size:14px;">Siparişleriniz en kısa zamanda kapınızda.</div>
-        </div>
-        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
-          <div style="font-size:32px; margin-bottom:12px;">🔒</div>
-          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Güvenli Ödeme</div>
-          <div style="font-size:14px;">Kartınızla güvende alışveriş yapın.</div>
-        </div>
-        <div style="padding:20px; background:var(--white); border:1px solid var(--gray-light);">
-          <div style="font-size:32px; margin-bottom:12px;">↩️</div>
-          <div style="font-weight:800; color:var(--black); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-size:13px;">Kolay İade</div>
-          <div style="font-size:14px;">14 gün içinde iade hakkınız vardır.</div>
-        </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Turnuva Seç</h3>
+        <p>İstediğin oyunda açık turnuvalara göz at.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Kazanı</h3>
+        <p>Maçlarını kazan, sıralamada ilerle ve ödül al.</p>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">
-          <div class="mark">LC</div>
-          <span>LA CASA</span>
-        </a>
-        <p style="font-size:14px; line-height:1.7; margin-bottom:24px; color:rgba(255,255,255,0.6);">LA CASA — Sporcu ruhuyla tasarlanmış premium spor giyim ve ayakkabı koleksiyonu.</p>
-        <div class="socials">
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="Twitter">🐦</a>
-          <a href="#" aria-label="Facebook">📘</a>
-        </div>
-      </div>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="mark">LC</div>
+        <span>LA CASA<span class="dot">G</span></span>
+      </a>
+      <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:12px;">LA CASA Gaming — E-spor Turnuvaları Platformu</p>
+    </div>
+    <div class="footer-links">
       <div class="footer-col">
-        <h4>Mağaza</h4>
+        <h4>Platform</h4>
         <ul>
-          <li><a href="index.html">Anasayfa</a></li>
-          <li><a href="products.html">Koleksiyon</a></li>
-          <li><a href="cart.html">Sepetim</a></li>
+          <li><a href="tournaments.html">Turnuvalar</a></li>
+          <li><a href="teams.html">Takımlar</a></li>
+          <li><a href="leaderboard.html">Sıralama</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Müşteri Hizmetleri</h4>
+        <h4>Destek</h4>
         <ul>
-          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
           <li><a href="#">SSS</a></li>
-          <li><a href="#">İade Politikası</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Bize Ulaşın</h4>
-        <ul>
-          <li>İstanbul, Türkiye</li>
-          <li>destek@lacasa.com</li>
-          <li>+90 212 555 00 00</li>
+          <li><a href="#">İletişim</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 LA CASA. Tüm hakları saklıdır.</span>
-      <span>Güvenli Alışveriş</span>
+      <span>© 2026 LA CASA Gaming. Tüm hakları saklıdır.</span>
     </div>
   </div>
 </footer>
 
-<script src="js/products.js"></script>
 <script src="js/app.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const featured = document.getElementById("featured-products");
-    if (featured) {
-      featured.innerHTML = products.slice(0, 4).map(renderProductCard).join("");
-    }
+    renderTournaments();
   });
 </script>
 </body>

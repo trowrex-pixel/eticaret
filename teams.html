@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takımlar | LA CASA Gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <div class="mark">LC</div>
+      <span>LA CASA<span class="dot">G</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="tournaments.html">Turnuvalar</a>
+      <a href="teams.html" style="color:var(--primary);">Takımlar</a>
+      <a href="leaderboard.html">Sıralama</a>
+      <a href="about.html">Hakkımızda</a>
+    </div>
+    <div class="nav-actions">
+      <a href="tournaments.html" class="btn btn-outline btn-sm">Giriş Yap</a>
+      <a href="tournaments.html" class="btn btn-primary btn-sm">Turnuva Oluştur</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="padding:60px 0 30px;">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+      <div>
+        <h1 style="font-size:36px; font-weight:900; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Takımlar</h1>
+        <p style="color:var(--text-dim);">Takımını kur, turnuvalara katıl ve sıralamada ilerle.</p>
+      </div>
+      <a href="#create-team" class="btn btn-primary btn-sm">Takım Oluştur →</a>
+    </div>
+
+    <!-- Takım oluşturma formu -->
+    <div id="create-team" style="background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; margin-bottom:40px; max-width:560px;">
+      <h2 style="font-size:22px; font-weight:900; margin-bottom:20px; text-transform:uppercase; letter-spacing:1px;">Yeni Takım Oluştur</h2>
+      <form id="team-form">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+          <div class="form-group">
+            <label style="display:block; font-size:13px; font-weight:800; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">Takım Adı</label>
+            <input type="text" name="name" placeholder="Örn. LA CASA Esports" required style="width:100%; padding:12px 16px; background:var(--darker); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:14px;">
+          </div>
+          <div class="form-group">
+            <label style="display:block; font-size:13px; font-weight:800; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">Oyun</label>
+            <select name="game" required style="width:100%; padding:12px 16px; background:var(--darker); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:14px;">
+              <option value="valorant">Valorant</option>
+              <option value="lol">League of Legends</option>
+              <option value="fifa">FIFA / FC 26</option>
+              <option value="pubg">PUBG Mobile</option>
+              <option value="cs2">Counter-Strike 2</option>
+              <option value="rocket">Rocket League</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+          <div class="form-group">
+            <label style="display:block; font-size:13px; font-weight:800; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">Kaptan İsim</label>
+            <input type="text" name="captain" placeholder="Ahmet Yılmaz" required style="width:100%; padding:12px 16px; background:var(--darker); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:14px;">
+          </div>
+          <div class="form-group">
+            <label style="display:block; font-size:13px; font-weight:800; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">E-posta</label>
+            <input type="email" name="email" placeholder="ahmet@example.com" required style="width:100%; padding:12px 16px; background:var(--darker); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:14px;">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label style="display:block; font-size:13px; font-weight:800; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">Oyuncu Sayısı</label>
+          <select name="players" style="width:100%; padding:12px 16px; background:var(--darker); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:14px;">
+            <option value="5">5 Oyuncu</option>
+            <option value="6">6 Oyuncu</option>
+            <option value="1">1 Oyuncu (Tek Kişi)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Takımı Oluştur</button>
+      </form>
+    </div>
+
+    <!-- Takım listesi -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h2 style="font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px;">Kayıtlı Takımlar</h2>
+    </div>
+    <div class="tournament-grid" id="team-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="mark">LC</div>
+        <span>LA CASA<span class="dot">G</span></span>
+      </a>
+      <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:12px;">LA CASA Gaming — E-spor Turnuvaları Platformu</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="tournaments.html">Turnuvalar</a></li>
+          <li><a href="leaderboard.html">Sıralama</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Destek</h4>
+        <ul>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="#">SSS</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LA CASA Gaming. Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("team-form");
+    const list = document.getElementById("team-list");
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const data = {
+          name: fd.get("name"),
+          game: fd.get("game"),
+          captain: fd.get("captain"),
+          email: fd.get("email"),
+          players: fd.get("players")
+        };
+        createTeam(data);
+        form.reset();
+        renderTeams();
+        alert("Takımınız başarıyla oluşturuldu!");
+      });
+    }
+
+    function renderTeams() {
+      const allTeams = getTeams();
+      if (list) {
+        list.innerHTML = allTeams.map(t => `
+          <div class="tournament-card">
+            <div class="tournament-info" style="padding:20px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+                <div>
+                  <div class="tournament-meta" style="margin-bottom:8px;">
+                    <span>${gameNames[t.game] || t.game}</span>
+                    <span>${t.players} Oyuncu</span>
+                  </div>
+                  <h3 style="font-size:18px; font-weight:800; margin-bottom:4px;">${t.name}</h3>
+                  <p style="font-size:14px; color:var(--text-dim); margin-bottom:12px;">Kaptan: ${t.captain}</p>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:30px; font-weight:900; color:var(--primary);">${t.score}</div>
+                  <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Skor</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <span style="font-size:11px; font-weight:800; padding:4px 10px; background:rgba(16,185,129,0.15); color:var(--success); border-radius:6px; border:1px solid rgba(16,185,129,0.3);">Sıra: #${t.rank}</span>
+                <span style="font-size:11px; font-weight:800; padding:4px 10px; background:rgba(255,255,255,0.05); color:var(--text-dim); border-radius:6px; border:1px solid var(--border);">${t.wins} Galibiyet</span>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    renderTeams();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turnuvalar | LA CASA Gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <div class="mark">LC</div>
+      <span>LA CASA<span class="dot">G</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="tournaments.html" style="color:var(--primary);">Turnuvalar</a>
+      <a href="teams.html">Takımlar</a>
+      <a href="leaderboard.html">Sıralama</a>
+      <a href="about.html">Hakkımızda</a>
+    </div>
+    <div class="nav-actions">
+      <a href="tournaments.html" class="btn btn-outline btn-sm">Giriş Yap</a>
+      <a href="tournaments.html" class="btn btn-primary btn-sm">Turnuva Oluştur</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="padding:60px 0 30px;">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+      <div>
+        <h1 style="font-size:36px; font-weight:900; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Tüm Turnuvalar</h1>
+        <p style="color:var(--text-dim);">En büyük e-spor turnuvalarında yer al, takımını kur ve kazan.</p>
+      </div>
+      <a href="teams.html" class="btn btn-primary btn-sm">Takım Oluştur →</a>
+    </div>
+
+    <!-- Filtreler -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;" id="game-filters"></div>
+
+    <!-- Turnuva listesi -->
+    <div class="tournament-grid" id="tournament-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="mark">LC</div>
+        <span>LA CASA<span class="dot">G</span></span>
+      </a>
+      <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:12px;">LA CASA Gaming — E-spor Turnuvaları Platformu</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="teams.html">Takımlar</a></li>
+          <li><a href="leaderboard.html">Sıralama</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Destek</h4>
+        <ul>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="#">SSS</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LA CASA Gaming. Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const filters = document.getElementById("game-filters");
+    const list = document.getElementById("tournament-list");
+
+    const games = [
+      { key: "all", name: "Tüm Oyunlar" },
+      { key: "valorant", name: "Valorant" },
+      { key: "lol", name: "League of Legends" },
+      { key: "fifa", name: "FIFA / FC 26" },
+      { key: "pubg", name: "PUBG Mobile" },
+      { key: "cs2", name: "Counter-Strike 2" },
+      { key: "rocket", name: "Rocket League" }
+    ];
+
+    let activeFilter = "all";
+    const urlParams = new URLSearchParams(location.search);
+    if (games.find(g => g.key === urlParams.get("game"))) {
+      activeFilter = urlParams.get("game");
+    }
+
+    if (filters) {
+      filters.innerHTML = games.map(g => {
+        const sel = g.key === activeFilter;
+        return `<button class="btn ${sel ? "btn-primary" : "btn-outline"} btn-sm" onclick="setFilter('${g.key}')">${g.name}</button>`;
+      }).join("");
+    }
+
+    window.setFilter = (key) => {
+      activeFilter = key;
+      urlParams.set("game", key);
+      history.replaceState(null, "", "?" + urlParams.toString());
+      render();
+      document.querySelectorAll("#game-filters button").forEach(b => {
+        b.className = "btn " + (b.textContent.trim() === games.find(g => g.key === key).name ? "btn-primary" : "btn-outline") + " btn-sm";
+      });
+    };
+
+    function render() {
+      let filtered = getTournaments(activeFilter);
+      const q = "";
+      if (list) {
+        list.innerHTML = filtered.map(t => {
+          const isFull = t.players === "16 / 16";
+          return `
+            <div class="tournament-card">
+              <div class="tournament-image">
+                <img src="${t.image}" alt="${t.name}">
+                ${isFull ? `<span class="badge badge-outline" style="position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,0.7);border:none;color:#666;">Doldu</span>` : ``}
+              </div>
+              <div class="tournament-info">
+                <div class="tournament-meta">
+                  <span>${gameNames[t.game] || t.game}</span>
+                  <span>${t.type}</span>
+                </div>
+                <h3>${t.name}</h3>
+                <p>${t.description}</p>
+                <div class="tournament-footer">
+                  <div>
+                    <div style="font-size:13px; color:var(--text-muted);">Ödül</div>
+                    <span class="tournament-prize">${t.prize}</span>
+                  </div>
+                  <div>
+                    <div style="font-size:13px; color:var(--text-muted);">Tarih</div>
+                    <span style="font-size:13px; color:var(--text-dim);">${t.date}</span>
+                  </div>
+                  <button class="tournament-join" onclick="joinTourney(${t.id})">${isFull ? "Dolu" : "Katıl"}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    window.joinTourney = (id) => {
+      const t = getTournamentById(id);
+      if (!t) return;
+      const name = prompt("İsminizi girin:");
+      if (!name) return;
+      joinTournament(id, name);
+      alert(`${t.name} turnvesine başarıyla kayıt oldunuz, ${name}!`);
+      render();
+    };
+
+    render();
+  });
+</script>
+</body>
+</html>

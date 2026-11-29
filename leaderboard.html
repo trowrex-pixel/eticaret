@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıralama | LA CASA Gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <div class="mark">LC</div>
+      <span>LA CASA<span class="dot">G</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="tournaments.html">Turnuvalar</a>
+      <a href="teams.html">Takımlar</a>
+      <a href="leaderboard.html" style="color:var(--primary);">Sıralama</a>
+      <a href="about.html">Hakkımızda</a>
+    </div>
+    <div class="nav-actions">
+      <a href="tournaments.html" class="btn btn-outline btn-sm">Giriş Yap</a>
+      <a href="tournaments.html" class="btn btn-primary btn-sm">Turnuva Oluştur</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="padding:60px 0 30px;">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+      <div>
+        <h1 style="font-size:36px; font-weight:900; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Lider Sıralama</h1>
+        <p style="color:var(--text-dim);">En iyi e-spor takımlarının sıralaması.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden;">
+      <table style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr style="text-align:left;">
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker);">Sıra</th>
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker);">Takım</th>
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker);">Oyun</th>
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker); text-align:right;">Skor</th>
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker); text-align:right;">G</th>
+            <th style="padding:18px 24px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-dim); border-bottom:1px solid var(--border); background:var(--darker); text-align:right;">M</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="mark">LC</div>
+        <span>LA CASA<span class="dot">G</span></span>
+      </a>
+      <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:12px;">LA CASA Gaming — E-spor Turnuvaları Platformu</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="tournaments.html">Turnuvalar</a></li>
+          <li><a href="teams.html">Takımlar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Destek</h4>
+        <ul>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="#">SSS</a></li>
+          <li><a href="#">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LA CASA Gaming. Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.getElementById("leaderboard-body");
+    const medals = ["🥇", "🥈", "🥉"];
+
+    if (body) {
+      body.innerHTML = leaderboard.map((entry, i) => {
+        const rank = i + 1;
+        return `
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:18px 24px; font-size:20px; font-weight:900; color:${rank <= 3 ? "var(--primary)" : "var(--text-dim)"};">${rank <= 3 ? medals[i] : rank}</td>
+            <td style="padding:18px 24px; font-size:15px; font-weight:800; color:var(--text);">${entry.team}</td>
+            <td style="padding:18px 24px; font-size:14px; color:var(--text-dim);">${entry.game}</td>
+            <td style="padding:18px 24px; font-size:16px; font-weight:800; color:var(--text); text-align:right;">${entry.score}</td>
+            <td style="padding:18px 24px; font-size:15px; color:var(--success); text-align:right;">${entry.wins}</td>
+            <td style="padding:18px 24px; font-size:15px; color:rgba(239,68,68,0.7); text-align:right;">${entry.losses}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+  });
+</script>
+</body>
+</html>
